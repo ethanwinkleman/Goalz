@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goalz</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2' fill='%236366f1'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      </span>
+      <h1>Goalz</h1>
+    </div>
+    <nav class="views" role="tablist">
+      <button class="view-tab is-active" data-view="current" role="tab">Current Goals</button>
+      <button class="view-tab" data-view="upcoming" role="tab">Upcoming Tasks</button>
+      <button class="view-tab" data-view="completed" role="tab">Completed Goals</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn btn-primary" id="add-goal-top" title="New goal">
+        <span class="btn-plus" aria-hidden="true">+</span><span class="btn-label">New goal</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Tree view -->
+    <section id="view-tree" class="view">
+      <div id="tree-root" class="tree"></div>
+      <div id="tree-empty" class="empty-state" hidden>
+        <div class="empty-art">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      </div>
+        <h2>No goals yet</h2>
+        <p>Start with something you want — the next step will follow.</p>
+        <button class="btn btn-primary" id="add-goal-empty">+ Create your first goal</button>
+      </div>
+    </section>
+
+    <!-- Today / Next view -->
+    <section id="view-today" class="view" hidden>
+      <div id="today-root"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
